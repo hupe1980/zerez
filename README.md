@@ -15,8 +15,6 @@ certificate up** in the register. For Rust, Python and the command line.
 [Rust API](https://docs.rs/zerez) ·
 [Python package](https://pypi.org/project/zerez/)
 
-> Experimental: pre-1.0, the API can change.
-
 ## The background in short
 
 - **NELEV** is the regulation on this proof. Up to certain limits, certificates of the inverters and
@@ -149,7 +147,8 @@ on the lookup](https://hupe1980.github.io/zerez/docs/register/)
 
 - It does not judge whether a certificate fits the installed unit, or which edition of a
   technical rule applies.
-- It is not legal advice. The regulation, the register and the grid operator decide.
+- It is not legal advice, and it is independent of the register. The regulation, the register and
+  the grid operator decide.
 
 The [limits and sources](https://hupe1980.github.io/zerez/docs/limits-and-sources/) name every rule,
 and the site lists [the three cases where the texts
@@ -166,6 +165,12 @@ says when that matters.
 - Rust and Python run the same table of cases: both sides of every limit, and the worked
   examples of the VDE FNN guide.
 
-zerez is independent of the register and its operator.
+## Status
+
+Experimental. Before 1.0 a release can break the API; the [changelog](CHANGELOG.md) lists every
+break. [How it is tested](https://hupe1980.github.io/zerez/docs/limits-and-sources/#how-it-is-tested)
+says what checks the answers. Report vulnerabilities through the [security policy](SECURITY.md).
+
+## License
 
 Licensed under either of [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), at your option.

@@ -47,7 +47,8 @@ macro_rules! names {
 }
 names!(dispute_name; Dispute; TypeBOnly = "type_b_only", LowVoltageRules = "low_voltage_rules",
     HighVoltage = "high_voltage");
-names!(eaav_name; EaavKind; Settings = "settings", SettingsAndProtection = "settings_and_protection");
+names!(eaav_name; EaavKind; Settings = "settings", SettingsAndProtection = "settings_and_protection",
+    SettingsProtectionAndMonitoring = "settings_protection_and_monitoring");
 names!(voltage_name, voltage; Voltage; Low = "low", Medium = "medium", High = "high");
 names!(kind_name, kind; Kind; Certificate = "certificate", Declaration = "declaration",
     Prototype = "prototype", Unknown = "unknown");
@@ -323,7 +324,8 @@ struct Eaav(zerez::Eaav);
 
 #[pymethods]
 impl Eaav {
-    /// "settings", or "settings_and_protection" above 270 kW installed.
+    /// "settings"; above 270 kW installed "settings_and_protection", or
+    /// "settings_protection_and_monitoring" if the feed-in is below 54 % of the installed power.
     #[getter]
     fn kind(&self) -> &'static str {
         eaav_name(self.0)

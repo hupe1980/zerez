@@ -1,12 +1,12 @@
 //! The client against a local server that gives recorded answers (`tests/register/`).
 #![cfg(feature = "client")]
-#![allow(clippy::unwrap_used, clippy::indexing_slicing)]
+#![allow(clippy::unwrap_used, clippy::panic, clippy::indexing_slicing)]
 
 use std::{
-    io::{Read, Write},
-    net::TcpListener,
+    io::{ErrorKind, Read, Write},
+    net::{TcpListener, TcpStream},
     thread::JoinHandle,
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 use zerez::{
@@ -16,13 +16,32 @@ use zerez::{
 
 const UNITS: &str = include_str!("register/units.json");
 
+/// The next connection; a client that does not ask fails the test instead of blocking it.
+fn accept(listener: &TcpListener) -> TcpStream {
+    let start = Instant::now();
+    loop {
+        match listener.accept() {
+            Ok((stream, _)) => {
+                stream.set_nonblocking(false).unwrap();
+                return stream;
+            }
+            Err(error) if error.kind() == ErrorKind::WouldBlock => {
+                assert!(start.elapsed() < Duration::from_secs(5), "the client did not ask");
+                std::thread::sleep(Duration::from_millis(1));
+            }
+            Err(error) => panic!("{error}"),
+        }
+    }
+}
+
 /// Answers each connection with the next response; gives back what was asked.
 fn serve(responses: Vec<(u16, String)>) -> (String, JoinHandle<Vec<String>>) {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    listener.set_nonblocking(true).unwrap();
     let address = format!("http://{}/graphql/", listener.local_addr().unwrap());
     let server = std::thread::spawn(move || {
         let answer = |(status, body): (u16, String)| {
-            let (mut stream, _) = listener.accept().unwrap();
+            let mut stream = accept(&listener);
             let mut asked = Vec::new();
             let mut buffer = [0; 4096];
             let text = loop {

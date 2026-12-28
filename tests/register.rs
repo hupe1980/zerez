@@ -5,7 +5,7 @@
 use zerez::{
     Kind, Status, Use, ValidUntil, Verdict,
     civil::{Date, date},
-    register::{Answer, Links, Query, RegisterError, Timestamp},
+    register::{Answer, Links, MAX_ANSWER, Query, RegisterError, Timestamp},
 };
 
 const UNITS: &str = include_str!("register/units.json");
@@ -118,6 +118,11 @@ fn a_changed_answer_is_an_error() {
     let answer = Answer::read(text.as_bytes(), NOW).unwrap();
     assert_eq!(answer.entries[0].certificate.status, Status::Unknown);
     assert_eq!(answer.entries[0].certificate.kind, Kind::Unknown);
+}
+
+#[test]
+fn the_limit_is_8_mib() {
+    assert_eq!(MAX_ANSWER, 8_388_608);
 }
 
 #[test]

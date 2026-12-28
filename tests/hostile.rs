@@ -163,7 +163,9 @@ fn usable_only_when_everything_is_known() {
                                             ValidUntil::Unknown => false,
                                         }
                                 }
-                                Use::InOperation => current || status == Status::Expired,
+                                Use::InOperation => {
+                                    (current || status == Status::Expired) && valid_from != days[3]
+                                }
                             };
                         assert_eq!(got.verdict == Verdict::Usable, expected, "{certificate:?} {purpose:?}");
                         usable += usize::from(expected);
@@ -180,7 +182,7 @@ fn usable_only_when_everything_is_known() {
             }
         }
     }
-    assert_eq!(usable, 2 * 2 * 3 + 3 * 4 * 5);
+    assert_eq!(usable, 2 * 2 * 3 + 3 * 3 * 5);
 }
 
 /// What must hold between two answers, whatever the limits are.
@@ -263,7 +265,9 @@ fn serde_uses_text() {
     assert_eq!(json, r#"["ZE-R018-RV36-0001","ZE-R018-RV36","ZE-R018-RV36-0001","269.9"]"#);
     let back: (UnitNumber, CertificateNumber, Number, Power) = serde_json::from_str(&json).unwrap();
     assert_eq!(back, (unit, unit.certificate(), Number::Unit(unit), power));
-    assert!(serde_json::from_str::<Power>("269.9").is_err(), "a JSON number is a float for many readers");
+    // A JSON number is a float for many readers.
+    let error = serde_json::from_str::<Power>("269.9").unwrap_err().to_string();
+    assert!(error.contains("expected kilowatts as text"), "{error}");
     let error = serde_json::from_str::<UnitNumber>("\"ZE\"").unwrap_err().to_string();
     assert!(error.starts_with("too short: expected a hyphen"), "{error}");
 }

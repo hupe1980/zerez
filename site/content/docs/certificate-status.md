@@ -13,9 +13,9 @@ invalid one does neither. So zerez asks what the certificate is to be used for, 
 
 | Register says | First connection | Plant in operation |
 |---|---|---|
-| gültig | usable, inside its dates | usable |
-| gültig (erweitert durch …) | usable, inside its dates | usable |
-| abgelaufen | not usable, § 5(5) s. 2 | usable, § 5(5) s. 1 |
+| gültig | usable, inside its dates | usable, from its first day |
+| gültig (erweitert durch …) | usable, inside its dates | usable, from its first day |
+| abgelaufen | not usable, § 5(5) s. 2 | usable, from its first day, § 5(5) s. 1 |
 | zurückgezogen, zurückgezogen (nicht ersetzt) | not usable | a person decides |
 | ersetzt, zurückgezogen (ersetzt durch …) | not usable | a person decides |
 | ungültig | not usable, § 5(4) | not usable, § 6(2) s. 1 no. 2 |
@@ -77,7 +77,8 @@ speaks of periods that have ended, so zerez does not cite it here.
   "Prototypenbestätigung"; the field is called "Art des Nachweisdokuments". They lead to "a person
   decides", or to "not usable" if the register marks it invalid.
 - **In operation** means that the plant still has the properties the certificate describes. After
-  a change that matters, its validity can end (§ 5(1)).
+  a change that matters, its validity can end (§ 5(1)). Before the certificate's first day a person
+  decides (`not_yet_valid`): the plant must have been connected with another one.
 - **Putting back into service** at the same connection point, or at a new one the grid operator
   assigned, counts as in operation if the properties are still the same (§ 5(5) s. 3). A move to any
   other point is a first connection.

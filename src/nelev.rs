@@ -174,10 +174,13 @@ impl ConnectionPoint {
         let installed = self.installed();
         if self.voltage == Voltage::Low || installed < TYPE_B || !self.is_small() {
             None
-        } else if installed > SIMPLE_LIMIT {
-            Some(Eaav::SettingsAndProtection)
-        } else {
+        } else if installed <= SIMPLE_LIMIT {
             Some(Eaav::Settings)
+        } else if self.feed_in.milliwatts() * 100 < installed.milliwatts() * 54 {
+            // Both are small here, so neither product overflows.
+            Some(Eaav::SettingsProtectionAndMonitoring)
+        } else {
+            Some(Eaav::SettingsAndProtection)
         }
     }
 
@@ -350,10 +353,11 @@ pub enum Eaav {
     /// From 135 kW installed: the frequency settings of the medium-voltage rules, and no detection
     /// of an island grid.
     Settings,
-    /// Above 270 kW installed: the same, and a decoupling protection for the whole point. If the
-    /// agreed feed-in is below 54 % of the installed power, its monitoring follows the
-    /// medium-voltage rules.
+    /// Above 270 kW installed: the same, and a decoupling protection for the whole point.
     SettingsAndProtection,
+    /// The same, and the agreed feed-in is below 54 % of the installed power: its monitoring
+    /// follows the medium-voltage rules (§ 3(2) s. 1 no. 2).
+    SettingsProtectionAndMonitoring,
 }
 
 impl Eaav {
@@ -362,7 +366,7 @@ impl Eaav {
     pub const fn citation(self) -> &'static str {
         match self {
             Self::Settings => "EAAV § 3(1)",
-            Self::SettingsAndProtection => "EAAV § 3(1), (2)",
+            Self::SettingsAndProtection | Self::SettingsProtectionAndMonitoring => "EAAV § 3(1), (2)",
         }
     }
 }
@@ -370,9 +374,14 @@ impl Eaav {
 impl fmt::Display for Eaav {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str("the low-voltage rules with the frequency settings of the medium-voltage rules, island detection off")?;
-        if *self == Self::SettingsAndProtection {
-            f.write_str(", and a decoupling protection for the whole connection point")?;
-        }
+        f.write_str(match self {
+            Self::Settings => "",
+            Self::SettingsAndProtection => ", and a decoupling protection for the whole connection point",
+            Self::SettingsProtectionAndMonitoring => {
+                ", a decoupling protection for the whole connection point, and monitoring of the feed-in under \
+                 the medium-voltage rules, because it is below 54 % of the installed power"
+            }
+        })?;
         write!(f, " ({})", self.citation())
     }
 }

@@ -12,7 +12,7 @@ license = "MIT OR Apache-2.0"
 # Copies of the repository's files (`just python` checks they are identical).
 license-files = ["licenses/*"]
 authors = [{ name = "hupe1980" }]
-keywords = ["zerez", "nelev", "energy", "germany", "grid connection"]
+keywords = ["zerez", "nelev", "anlagenzertifikat", "einheitenzertifikat", "photovoltaics", "energy", "germany", "grid connection"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
@@ -35,7 +35,7 @@ zerez = "zerez.__main__:main"
 
 [project.urls]
 Homepage = "https://hupe1980.github.io/zerez/"
-Documentation = "https://hupe1980.github.io/zerez/docs/python/"
+Documentation = "https://hupe1980.github.io/zerez/docs/"
 Repository = "https://github.com/hupe1980/zerez"
 Changelog = "https://github.com/hupe1980/zerez/blob/main/CHANGELOG.md"
 Issues = "https://github.com/hupe1980/zerez/issues"

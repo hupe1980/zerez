@@ -102,6 +102,10 @@ q = "When does a plant need no plant certificate (Anlagenzertifikat)?"
 a = "A type B plant (from 135 kW) needs none if the agreed feed-in is at most 270 kW and the installed power behind the connection point is at most 270 kW, or at most 500 kW from medium voltage upwards with a test record of the decoupling protection. Its units and components need certificates under the low-voltage rules. Type A plants, below 135 kW, need none; from medium voltage upwards they may still need a decoupling protection under the EAAV."
 
 [[extra.faq]]
+q = "What does a plant at medium voltage need besides the proof?"
+a = "If 135 to 500 kW are installed and the agreed feed-in is at most 270 kW, EAAV § 3 asks every plant behind the point for the frequency settings of the medium-voltage rules, with island detection off. Above 270 kW installed it adds a decoupling protection for the whole point. If the feed-in is below 54 % of the installed power, its monitoring has to follow the medium-voltage rules."
+
+[[extra.faq]]
 q = "What is NELEV?"
 a = "The Elektrotechnische-Eigenschaften-Nachweis-Verordnung is the German regulation on how the operator of a generating plant or storage proves that it meets the technical connection rules. Its § 2 says which documents are needed. It was last changed in May 2024."
 

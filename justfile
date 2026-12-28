@@ -18,6 +18,7 @@ doctor:
     check "thumbv7em target"   "rustup target list --installed | grep -q thumbv7em-none-eabihf" "rustup target add thumbv7em-none-eabihf"
     check "cargo-deny"         "cargo deny --version"               "cargo install --locked cargo-deny"
     check "cargo-fuzz"         "cargo +nightly fuzz --version"      "cargo install --locked cargo-fuzz"
+    check "cargo-mutants"      "cargo mutants --version"            "cargo install --locked cargo-mutants"
     check "zola (site)"        "zola --version"                     "https://www.getzola.org/documentation/getting-started/installation/"
     check "uv (Python)"        "uv --version"                       "https://docs.astral.sh/uv/"
     [ $missing = 0 ] && echo "all tools present"
@@ -71,6 +72,10 @@ fuzz seconds="60":
 live: python
     cargo test --locked --features client --test client -- --ignored --nocapture
     cd python && ../target/python/bin/pytest -q -m live
+
+# Change the code in small ways and see that a test fails each time. Needs cargo-mutants.
+mutants:
+    RUSTFLAGS= cargo mutants --all-features -p zerez --output target --jobs 6 --timeout 20
 
 # A million numbers in under a second.
 speed:

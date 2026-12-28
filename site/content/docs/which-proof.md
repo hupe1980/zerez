@@ -67,6 +67,7 @@ to 500 kW are installed in all, and they bind **every** plant behind the point, 
 |---|---|---|
 | 135 to 270 kW | Frequency settings of the medium-voltage rules; island detection off | § 3(1) |
 | over 270 to 500 kW | The same, and a decoupling protection for the whole point | § 3(1), (2) |
+| the same, feed-in below 54 % of it | The same, and monitoring of the feed-in under the medium-voltage rules | § 3(1), (2) |
 
 ```python
 from zerez import ConnectionPoint
@@ -80,8 +81,9 @@ print(point.eaav.kind, point.eaav.citation)
 # settings_and_protection EAAV § 3(1), (2)
 ```
 
-If the agreed feed-in is below 54 % of the installed power, its monitoring has to follow the
-medium-voltage rules (§ 3(2) s. 1 no. 2).
+In the third row `kind` is `settings_protection_and_monitoring` (§ 3(2) s. 1 no. 2). With 500 kW
+installed and 270 kW of feed-in you are just outside it: 270 is 54 % of 500. Storage counts here too,
+as in the guide of VDE FNN.
 
 ## How far from the simpler proof?
 

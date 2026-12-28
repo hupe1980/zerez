@@ -62,6 +62,13 @@ certificate	"gültig"	2024-01-01	2026-12-31	first_connection	2026-12-31	usable	v
 certificate	"gültig"	2024-01-01	2026-12-31	first_connection	2027-01-01	not_usable	expired	NELEV § 5(5) s. 2
 certificate	"gültig"	2024-01-01	2026-12-31	in_operation	2027-01-01	usable	expired	NELEV § 5(5) s. 1
 certificate	"gültig"	2024-01-01	2026-12-31	first_connection	2023-12-31	not_usable	not_yet_valid	-
+certificate	"gültig"	2024-01-01	2026-12-31	in_operation	2023-12-31	person_decides	not_yet_valid	-
+certificate	"gültig"	2024-01-01	2026-12-31	in_operation	2024-01-01	usable	valid	-
+certificate	"gültig"	2024-01-01	no_end	in_operation	2023-12-31	person_decides	not_yet_valid	-
+certificate	"gültig (erweitert durch …)"	2024-01-01	-	in_operation	2023-12-31	person_decides	not_yet_valid	-
+certificate	"abgelaufen"	2024-01-01	2026-12-31	in_operation	2023-12-31	person_decides	not_yet_valid	-
+certificate	"abgelaufen"	2024-01-01	no_end	in_operation	2023-12-31	person_decides	not_yet_valid	-
+certificate	"abgelaufen"	2024-01-01	2026-12-31	first_connection	2023-12-31	not_usable	expired	NELEV § 5(5) s. 2
 certificate	"abgelaufen"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	expired	NELEV § 5(5) s. 2
 certificate	"abgelaufen"	-	-	first_connection	2026-06-15	not_usable	expired	NELEV § 5(5) s. 2
 certificate	"abgelaufen"	2024-01-01	2026-12-31	in_operation	2026-06-15	usable	expired	NELEV § 5(5) s. 1

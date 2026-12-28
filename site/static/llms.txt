@@ -7,7 +7,7 @@ Rules that are easy to get wrong:
 - Input is a `ConnectionPoint(synchronous=, non_synchronous=, storage=, feed_in=, voltage=)`: everything behind the point, planned and existing. Solar and wind are non_synchronous. Then `point.proof("non_synchronous")`, or "synchronous" or "storage".
 - Power is AC active power in kW, not kWp. In Python pass int, str or Decimal; float raises TypeError.
 - `proof.disputed` names a text that asks for less, or is None: `type_b_only` (guides of VDE FNN and BDEW), `low_voltage_rules` (VDE-AR-N 4105:2026-03), `high_voltage` (reasoning of the regulation). Ask the grid operator.
-- `point.eaav` says what EAAV § 3 asks of every plant behind the point, also type A: `settings`, `settings_and_protection` or None.
+- `point.eaav` says what EAAV § 3 asks of every plant behind the point, also type A: `settings`, `settings_and_protection`, `settings_protection_and_monitoring` (feed-in below 54 % of the installed power) or None.
 - 270 kW and 500 kW are inside the simpler proof; 135 kW is type B; "medium" means below 110 kV.
 - Certificates under VDE-AR-N 4105 have no last day: `valid_until="no_end"`. `None` means unknown.
 - Without code: `uvx zerez proof --synchronous 0 --non-synchronous 270 --storage 130 --feed-in 270 --voltage medium --json`.

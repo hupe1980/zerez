@@ -1,6 +1,6 @@
 +++
 title = "Schnellstart"
-description = "Die erste Antwort in fünf Minuten: auf der Kommandozeile, in Python oder in Rust."
+description = "In fünf Minuten wissen, welchen Nachweis eine Anlage nach NELEV braucht: auf der Kommandozeile, in Python oder in Rust."
 slug = "schnellstart"
 weight = 10
 updated = 2026-12-28
