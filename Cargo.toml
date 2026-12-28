@@ -1,19 +1,53 @@
 [package]
 name = "zerez"
-version = "0.0.1"
+version.workspace = true
 edition = "2024"
 rust-version = "1.85"
-description = "ZEREZ for Rust: the German register of unit and component certificates, and the proofs a generating plant needs under NELEV"
+description = "Which proof a German power plant needs under NELEV, cited by paragraph; ZEREZ numbers, certificate status and register lookup"
+homepage = "https://hupe1980.github.io/zerez/"
 documentation = "https://docs.rs/zerez"
 repository = "https://github.com/hupe1980/zerez"
 readme = "README.md"
+authors = ["hupe1980"]
 license = "MIT OR Apache-2.0"
 keywords = ["zerez", "nelev", "energy", "germany", "grid"]
-categories = ["science"]
+categories = ["science", "no-std"]
 include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
 
 [dependencies]
+jiff = { version = "1.1", default-features = false }
+serde = { version = "1", default-features = false, optional = true }
+serde_json = { version = "1", default-features = false, features = ["alloc", "float_roundtrip"], optional = true }
+# Not rustls: the register's server renegotiates TLS 1.2, which rustls does not support.
+ureq = { version = "3", default-features = false, features = ["native-tls-no-default"], optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+
+[features]
+# `Serialize` and `Deserialize` for numbers and power, as text.
+serde = ["dep:serde"]
+# Queries for the register and its answers, without a network.
+register = ["dep:serde_json", "jiff/alloc"]
+# A blocking client for the register.
+client = ["register", "dep:ureq", "jiff/std"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[workspace]
+members = ["python"]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
 
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"

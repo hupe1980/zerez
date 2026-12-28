@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": {{ config.title | json_encode | safe }},
+      "url": {{ section.permalink | json_encode | safe }},
+      "description": {{ config.description | json_encode | safe }},
+      "inLanguage": {{ lang | json_encode | safe }}
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": {{ config.extra.crate_name | json_encode | safe }},
+      "description": {{ config.description | json_encode | safe }},
+      "codeRepository": {{ config.extra.repository | json_encode | safe }},
+      "programmingLanguage": ["Rust", "Python"],
+      "runtimePlatform": ["Rust {{ config.extra.msrv }} or newer", "Python 3.11 or newer"],
+      "sameAs": [{{ config.extra.crates_io | json_encode | safe }}, {{ config.extra.pypi | json_encode | safe }}, {{ config.extra.docs_rs | json_encode | safe }}],
+      "author": { "@type": "Person", "name": {{ config.author | json_encode | safe }}, "url": "https://github.com/hupe1980" },
+      "license": ["https://spdx.org/licenses/MIT.html", "https://spdx.org/licenses/Apache-2.0.html"],
+      "url": {{ section.permalink | json_encode | safe }}
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": {{ lang | json_encode | safe }},
+      "mainEntity": [
+        {% for item in section.extra.faq %}{
+          "@type": "Question",
+          "name": {{ item.q | json_encode | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | json_encode | safe }} }
+        }{% if not loop.last %},{% endif %}{% endfor %}
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+{% set t = section.extra %}
+<div class="wrap">
+  <section class="hero hero-split">
+    <div>
+      <p class="eyebrow">{{ t.eyebrow }}</p>
+      <h1>{{ t.headline }} <span class="accent">{{ t.headline_accent }}</span></h1>
+      <p class="lede">{{ t.lede }}</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="{{ get_url(path='@/docs/getting-started.md', lang=lang) }}">{{ t.start }}</a>
+        <a class="btn" href="{{ get_url(path='@/docs/background.md', lang=lang) }}">{{ t.learn }}</a>
+      </div>
+      <div class="installs">
+        <pre class="install"><code>pip install zerez</code></pre>
+        <pre class="install"><code>cargo add zerez</code></pre>
+      </div>
+    </div>
+    <div class="terminal">
+      {{ load_data(path="includes/snippet-console.md", format="plain") | markdown | safe }}
+      <p class="muted">{{ t.terminal_note }}</p>
+    </div>
+  </section>
+
+  <ul class="stats" aria-label="{{ t.stats_label }}">
+    {% for s in t.stats %}<li><strong>{{ s.value }}</strong><span>{{ s.label }}</span></li>{% endfor %}
+  </ul>
+
+  <section aria-labelledby="who">
+    <h2 id="who">{{ t.who_title }}</h2>
+    <div class="grid">
+      {% for a in t.who %}<div class="card"><h3>{{ a.title }}</h3><p>{{ a.text }}</p></div>{% endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="rule">
+    <h2 id="rule">{{ t.rule_title }}</h2>
+    <p>{{ t.rule_text }}</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="rule">
+    <table>
+      <thead><tr>{% for h in t.rule_head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for r in t.rules %}<tr><td>{{ r.installed }}</td><td>{{ r.feed_in }}</td><td>{{ r.voltage }}</td><td>{{ r.proof }}</td><td>{{ r.citation }}</td></tr>{% endfor %}</tbody>
+    </table>
+    </div>
+    <p>{{ t.rule_note }}
+      <a href="{{ get_url(path='@/docs/which-proof.md', lang=lang) }}">{{ t.rule_link }}</a></p>
+  </section>
+
+  <div class="split">
+    <section>
+      <h2 id="python">{{ t.python_title }}</h2>
+      <p>{{ t.python_text }}</p>
+{{ load_data(path="includes/snippet-python.md", format="plain") | markdown | safe }}
+    </section>
+    <section>
+      <h2 id="rust">{{ t.rust_title }}</h2>
+      <p>{{ t.rust_text }}</p>
+{{ load_data(path="includes/snippet-rust.md", format="plain") | markdown | safe }}
+    </section>
+  </div>
+
+  <section aria-labelledby="why">
+    <h2 id="why">{{ t.why_title }}</h2>
+    <div class="grid features">
+      {% for f in t.why %}<div class="card"><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>{% endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="faq" class="faq">
+    <h2 id="faq">{{ t.faq_title }}</h2>
+    {% for item in t.faq %}
+    <details{% if loop.first %} open{% endif %}><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
+    {% endfor %}
+  </section>
+
+  <section aria-labelledby="docs">
+    <h2 id="docs">{{ trans(key="documentation", lang=lang) }}</h2>
+    <div class="grid">
+      {% set docs = get_section(path="docs/_index.md", lang=lang) %}
+      {% for p in docs.pages %}
+      <a class="card card-link" href="{{ p.permalink }}"><h3>{{ p.title }}</h3><p>{{ p.description }}</p></a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

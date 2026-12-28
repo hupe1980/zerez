@@ -1,0 +1,15 @@
+synchronous	non_synchronous	storage	feed_in	voltage	eaav	citation
+0	134.999999	0	100	medium	-	-
+0	135	0	135	medium	settings	EAAV § 3(1)
+50	50	35	100	medium	settings	EAAV § 3(1)
+0	270	0	270	medium	settings	EAAV § 3(1)
+0	270.000001	0	270	medium	settings_and_protection	EAAV § 3(1), (2)
+0	270	130	270	medium	settings_and_protection	EAAV § 3(1), (2)
+0	500	0	0	medium	settings_and_protection	EAAV § 3(1), (2)
+0	500.000001	0	270	medium	-	-
+0	200	0	270.000001	medium	-	-
+50	130	130	310	medium	-	-
+0	270	0	270	low	-	-
+0	400	0	270	low	-	-
+0	300	0	270	high	settings_and_protection	EAAV § 3(1), (2)
+0	0	200	200	high	settings	EAAV § 3(1)

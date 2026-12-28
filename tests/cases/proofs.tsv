@@ -1,0 +1,129 @@
+synchronous	non_synchronous	storage	feed_in	voltage	plant	type	proof	citation	excess_feed_in	excess_installed	disputed
+0	0	0	5	low	synchronous	error	synchronous is 0 kW: there is no such plant behind the connection point	-	-	-	-
+0.799999	0	0	5	low	synchronous	error	synchronous is 0.799999 kW: a plant below 0.8 kW has no type under RfG Article 5(2)	-	-	-	-
+0.8	0	0	0.8	low	synchronous	A	technical_rules	NELEV § 2(1)	-	-	-
+134.999999	0	0	500	low	synchronous	A	technical_rules	NELEV § 2(1)	-	-	-
+135	0	0	135	low	synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+270	0	0	270	low	synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+270	0	0	0	low	synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+270	0	0	270.000001	low	synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0.000001	0	-
+35999.999999	0	0	270	low	synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	35729.999999	-
+36000	0	0	36000	low	synchronous	C	plant_certificate_and_models	NELEV § 2(2), (2a), (3)	-	-	-
+44999.999999	0	0	100	low	synchronous	C	plant_certificate_and_models	NELEV § 2(2), (2a), (3)	-	-	-
+45000	0	0	45000	low	synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+0	0	0	5	medium	synchronous	error	synchronous is 0 kW: there is no such plant behind the connection point	-	-	-	-
+0.799999	0	0	5	medium	synchronous	error	synchronous is 0.799999 kW: a plant below 0.8 kW has no type under RfG Article 5(2)	-	-	-	-
+0.8	0	0	0.8	medium	synchronous	A	technical_rules	NELEV § 2(1)	-	-	-
+134.999999	0	0	500	medium	synchronous	A	technical_rules	NELEV § 2(1)	-	-	-
+135	0	0	135	medium	synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+270	0	0	270	medium	synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+270	0	0	0	medium	synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+270	0	0	270.000001	medium	synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0.000001	0	-
+35999.999999	0	0	270	medium	synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	35499.999999	-
+36000	0	0	36000	medium	synchronous	C	plant_certificate_and_models	NELEV § 2(2), (2a), (3)	-	-	-
+44999.999999	0	0	100	medium	synchronous	C	plant_certificate_and_models	NELEV § 2(2), (2a), (3)	-	-	-
+45000	0	0	45000	medium	synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+0.5	0	0	0.5	high	synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+135	0	0	135	high	synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	high_voltage
+45000	0	0	45000	high	synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+0	0	0	5	high	synchronous	error	synchronous is 0 kW: there is no such plant behind the connection point	-	-	-	-
+270.000001	0	0	270	low	synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	0.000001	low_voltage_rules
+270.000001	0	0	270	medium	synchronous	B	unit_certificates_and_protection_test	NELEV § 2(4) s. 2	-	-	-
+500	0	0	270	medium	synchronous	B	unit_certificates_and_protection_test	NELEV § 2(4) s. 2	-	-	-
+500.000001	0	0	270	medium	synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	0.000001	-
+0	0	0	5	low	non_synchronous	error	non_synchronous is 0 kW: there is no such plant behind the connection point	-	-	-	-
+0	0.799999	0	5	low	non_synchronous	error	non_synchronous is 0.799999 kW: a plant below 0.8 kW has no type under RfG Article 5(2)	-	-	-	-
+0	0.8	0	0.8	low	non_synchronous	A	technical_rules	NELEV § 2(1)	-	-	-
+0	134.999999	0	500	low	non_synchronous	A	technical_rules	NELEV § 2(1)	-	-	-
+0	135	0	135	low	non_synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+0	270	0	270	low	non_synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+0	270	0	0	low	non_synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+0	270	0	270.000001	low	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0.000001	0	-
+0	35999.999999	0	270	low	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	35729.999999	-
+0	36000	0	36000	low	non_synchronous	C	plant_certificate_and_models	NELEV § 2(2), (2a), (3)	-	-	-
+0	44999.999999	0	100	low	non_synchronous	C	plant_certificate_and_models	NELEV § 2(2), (2a), (3)	-	-	-
+0	45000	0	45000	low	non_synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+0	0	0	5	medium	non_synchronous	error	non_synchronous is 0 kW: there is no such plant behind the connection point	-	-	-	-
+0	0.799999	0	5	medium	non_synchronous	error	non_synchronous is 0.799999 kW: a plant below 0.8 kW has no type under RfG Article 5(2)	-	-	-	-
+0	0.8	0	0.8	medium	non_synchronous	A	technical_rules	NELEV § 2(1)	-	-	-
+0	134.999999	0	500	medium	non_synchronous	A	technical_rules	NELEV § 2(1)	-	-	-
+0	135	0	135	medium	non_synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+0	270	0	270	medium	non_synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+0	270	0	0	medium	non_synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+0	270	0	270.000001	medium	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0.000001	0	-
+0	35999.999999	0	270	medium	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	35499.999999	-
+0	36000	0	36000	medium	non_synchronous	C	plant_certificate_and_models	NELEV § 2(2), (2a), (3)	-	-	-
+0	44999.999999	0	100	medium	non_synchronous	C	plant_certificate_and_models	NELEV § 2(2), (2a), (3)	-	-	-
+0	45000	0	45000	medium	non_synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+0	0.5	0	0.5	high	non_synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+0	135	0	135	high	non_synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	high_voltage
+0	45000	0	45000	high	non_synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+0	0	0	5	high	non_synchronous	error	non_synchronous is 0 kW: there is no such plant behind the connection point	-	-	-	-
+0	270.000001	0	270	low	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	0.000001	low_voltage_rules
+0	270.000001	0	270	medium	non_synchronous	B	unit_certificates_and_protection_test	NELEV § 2(4) s. 2	-	-	-
+0	500	0	270	medium	non_synchronous	B	unit_certificates_and_protection_test	NELEV § 2(4) s. 2	-	-	-
+0	500.000001	0	270	medium	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	0.000001	-
+0	0	0	5	low	storage	error	storage is 0 kW: there is no such plant behind the connection point	-	-	-	-
+0	0	0.799999	5	low	storage	error	storage is 0.799999 kW: a plant below 0.8 kW has no type under RfG Article 5(2)	-	-	-	-
+0	0	0.8	0.8	low	storage	A	technical_rules	NELEV § 2(1)	-	-	-
+0	0	134.999999	500	low	storage	A	technical_rules	NELEV § 2(1)	-	-	-
+0	0	135	135	low	storage	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+0	0	270	270	low	storage	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+0	0	270	0	low	storage	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+0	0	270	270.000001	low	storage	B	plant_certificate	NELEV § 2(2), (2a)	0.000001	0	-
+0	0	35999.999999	270	low	storage	B	plant_certificate	NELEV § 2(2), (2a)	0	35729.999999	-
+0	0	36000	36000	low	storage	C	plant_certificate_and_models	NELEV § 2(2), (2a), (3)	-	-	-
+0	0	44999.999999	100	low	storage	C	plant_certificate_and_models	NELEV § 2(2), (2a), (3)	-	-	-
+0	0	45000	45000	low	storage	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+0	0	0	5	medium	storage	error	storage is 0 kW: there is no such plant behind the connection point	-	-	-	-
+0	0	0.799999	5	medium	storage	error	storage is 0.799999 kW: a plant below 0.8 kW has no type under RfG Article 5(2)	-	-	-	-
+0	0	0.8	0.8	medium	storage	A	technical_rules	NELEV § 2(1)	-	-	-
+0	0	134.999999	500	medium	storage	A	technical_rules	NELEV § 2(1)	-	-	-
+0	0	135	135	medium	storage	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+0	0	270	270	medium	storage	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+0	0	270	0	medium	storage	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+0	0	270	270.000001	medium	storage	B	plant_certificate	NELEV § 2(2), (2a)	0.000001	0	-
+0	0	35999.999999	270	medium	storage	B	plant_certificate	NELEV § 2(2), (2a)	0	35499.999999	-
+0	0	36000	36000	medium	storage	C	plant_certificate_and_models	NELEV § 2(2), (2a), (3)	-	-	-
+0	0	44999.999999	100	medium	storage	C	plant_certificate_and_models	NELEV § 2(2), (2a), (3)	-	-	-
+0	0	45000	45000	medium	storage	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+0	0	0.5	0.5	high	storage	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+0	0	135	135	high	storage	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	high_voltage
+0	0	45000	45000	high	storage	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+0	0	0	5	high	storage	error	storage is 0 kW: there is no such plant behind the connection point	-	-	-	-
+0	0	270.000001	270	low	storage	B	plant_certificate	NELEV § 2(2), (2a)	0	0.000001	low_voltage_rules
+0	0	270.000001	270	medium	storage	B	unit_certificates_and_protection_test	NELEV § 2(4) s. 2	-	-	-
+0	0	500	270	medium	storage	B	unit_certificates_and_protection_test	NELEV § 2(4) s. 2	-	-	-
+0	0	500.000001	270	medium	storage	B	plant_certificate	NELEV § 2(2), (2a)	0	0.000001	-
+70	200	0	270	low	non_synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+70.000001	200	0	270	low	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	0.000001	low_voltage_rules
+0	200	134.999999	270	low	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	64.999999	low_voltage_rules
+0	200	135	270	low	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	65	low_voltage_rules
+0	200	135	270	low	storage	B	plant_certificate	NELEV § 2(2), (2a)	0	65	low_voltage_rules
+70	200	0	300	low	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	30	0	-
+100	400	0	270	medium	non_synchronous	B	unit_certificates_and_protection_test	NELEV § 2(4) s. 2	-	-	-
+100.000001	400	0	270	medium	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	0.000001	type_b_only
+100	400	100	300	medium	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	30	100	-
+100	400	100	300	medium	storage	A	technical_rules	NELEV § 2(1)	-	-	-
+0	140	36000	270	medium	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	35640	-
+0	140	36000	270	medium	storage	C	plant_certificate_and_models	NELEV § 2(2), (2a), (3)	-	-	-
+70	400	130	270	medium	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	100	type_b_only
+0	134	0	134	medium	non_synchronous	A	technical_rules	NELEV § 2(1)	-	-	-
+0	250	0	250	medium	non_synchronous	B	unit_certificates	NELEV § 2(4) s. 1	-	-	-
+50	130	130	310	medium	synchronous	A	technical_rules	NELEV § 2(1)	-	-	-
+50	130	130	310	medium	non_synchronous	A	technical_rules	NELEV § 2(1)	-	-	-
+50	130	130	310	medium	storage	A	technical_rules	NELEV § 2(1)	-	-	-
+50	140	130	270	medium	non_synchronous	B	unit_certificates_and_protection_test	NELEV § 2(4) s. 2	-	-	-
+50	140	130	320	medium	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	50	0	-
+50	134	130	320	medium	non_synchronous	A	technical_rules	NELEV § 2(1)	-	-	-
+0	500	0	270	low	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	230	low_voltage_rules
+0	500.000001	0	270	low	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	230.000001	-
+0	300	0	270.000001	low	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0.000001	30	-
+100	270	130.000001	270	low	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	230.000001	type_b_only
+100	270.000001	130	270	low	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	230.000001	-
+0	300	0	270	high	non_synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	high_voltage
+0	134.999999	0	100	high	non_synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+0	500	0	270	high	non_synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	high_voltage
+0	500.000001	0	270	high	non_synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+0	300	0	270.000001	high	non_synchronous	D	models_and_technical_rules	NELEV § 2(1), (3)	-	-	-
+100	400	100	270	medium	non_synchronous	B	plant_certificate	NELEV § 2(2), (2a)	0	100	type_b_only

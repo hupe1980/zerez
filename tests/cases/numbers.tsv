@@ -1,0 +1,33 @@
+type	input	result	text
+certificate	"ZE-R018-RV36"	ok	ZE-R018-RV36
+certificate	"  ze-r018-rv36 "	ok	ZE-R018-RV36
+certificate	"ZE-0000-ZZZZ"	ok	ZE-0000-ZZZZ
+unit	"ZE-R018-RV36-0001"	ok	ZE-R018-RV36-0001
+unit	" ze-r018-rv36-0001 "	ok	ZE-R018-RV36-0001
+unit	"ZE-R018-RV36-0000"	ok	ZE-R018-RV36-0000
+unit	"ZE-R018-RV36-9999"	ok	ZE-R018-RV36-9999
+either	"ZE-R018-RV36"	ok	ZE-R018-RV36
+either	"ZE-R018-RV36-0001"	ok	ZE-R018-RV36-0001
+certificate	"ZE-R018-RV36-0001"	error	this is a unit number: a certificate number has no last group
+unit	"ZE-R018-RV36"	error	this is a certificate number: a unit number ends with four more digits
+either	""	error	too short: expected `Z` at character 1
+either	"   "	error	too short: expected `Z` at character 1
+either	"ZE"	error	too short: expected a hyphen `-` at character 3
+either	"ZE-R018-RV3"	error	too short: expected a letter from A to Z or a digit at character 12
+either	"ZE-R018-RV36-"	error	too short: expected a digit at character 14
+unit	"ZE-R018-RV36-000"	error	too short: expected a digit at character 17
+either	"XE-R018-RV36"	error	character 1: expected `Z`, found `X`
+either	"ZX-R018-RV36"	error	character 2: expected `E`, found `X`
+either	"ZE–R018-RV36"	error	character 3: expected a hyphen `-`, found `–`
+either	"ZE R018 RV36"	error	character 3: expected a hyphen `-`, found ` `
+either	"ZER018RV36"	error	character 3: expected a hyphen `-`, found `R`
+either	"ZE-R_18-RV36"	error	character 5: expected a letter from A to Z or a digit, found `_`
+either	"ZE-Ä018-RV36"	error	character 4: expected a letter from A to Z or a digit, found `Ä`
+either	"ZE-R018-RV3６"	error	character 12: expected a letter from A to Z or a digit, found `６`
+either	"ZE-R018-RV36 0001"	error	character 13: expected a hyphen `-`, found ` `
+unit	"ZE-R018-RV36-00O1"	error	character 16: expected a digit, found `O`
+unit	"ZE-R018-RV36-00011"	error	character 18: expected the end of the number, found `1`
+certificate	"ZE-R018-RV36-"	error	character 13: expected the end of the number, found `-`
+certificate	"ZE-R018-RV36X"	error	character 13: expected the end of the number, found `X`
+certificate	"ZE-R018-RV36-00O1"	error	character 13: expected the end of the number, found `-`
+certificate	"ZE-R018-RV3"	error	too short: expected a letter from A to Z or a digit at character 12

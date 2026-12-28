@@ -1,0 +1,40 @@
+# zerez
+
+> zerez is a library and command for Rust and Python that says which proof a German generating plant or storage needs under NELEV § 2 before grid connection (unit and component certificates, a test record of the decoupling protection, a plant certificate, simulation models), cited by paragraph and sentence. It also parses ZEREZ numbers (ZE-XXXX-XXXX for certificates, ZE-XXXX-XXXX-NNNN for units) and says whether a certificate with a given register status and dates can be used for a first connection or a plant in operation. An optional client looks numbers up in the public register; everything else is offline. It is not legal advice. Install: `pip install zerez` or `cargo add zerez`. Licence: MIT OR Apache-2.0.
+
+Rules that are easy to get wrong:
+
+- Input is a `ConnectionPoint(synchronous=, non_synchronous=, storage=, feed_in=, voltage=)`: everything behind the point, planned and existing. Solar and wind are non_synchronous. Then `point.proof("non_synchronous")`, or "synchronous" or "storage".
+- Power is AC active power in kW, not kWp. In Python pass int, str or Decimal; float raises TypeError.
+- `proof.disputed` names a text that asks for less, or is None: `type_b_only` (guides of VDE FNN and BDEW), `low_voltage_rules` (VDE-AR-N 4105:2026-03), `high_voltage` (reasoning of the regulation). Ask the grid operator.
+- `point.eaav` says what EAAV § 3 asks of every plant behind the point, also type A: `settings`, `settings_and_protection` or None.
+- 270 kW and 500 kW are inside the simpler proof; 135 kW is type B; "medium" means below 110 kV.
+- Certificates under VDE-AR-N 4105 have no last day: `valid_until="no_end"`. `None` means unknown.
+- Without code: `uvx zerez proof --synchronous 0 --non-synchronous 270 --storage 130 --feed-in 270 --voltage medium --json`.
+- Expired is not invalid: usable for a plant in operation, not for a first connection.
+- A parsed number is well formed, not registered.
+- Lookup: `uvx zerez lookup ZE-03XE-6IF6-0001 --day today --json`; Python `zerez.register.Register().units([...])` (None = not registered, `RegisterError` = no answer); Rust `zerez::Client`, feature `client`.
+
+## Docs
+
+- [NELEV and ZEREZ explained](https://hupe1980.github.io/zerez/docs/background/): what the regulation and the register are, duties and dates, German terms in English
+- [Getting started](https://hupe1980.github.io/zerez/docs/getting-started/): install, first answer on the command line, in Python and in Rust
+- [Which proof](https://hupe1980.github.io/zerez/docs/which-proof/): plant types, the rule table, conditions, excess over the simpler proof, disputed cases
+- [What to enter](https://hupe1980.github.io/zerez/docs/what-to-enter/): extensions, AC power, storage, existing plants
+- [ZEREZ numbers](https://hupe1980.github.io/zerez/docs/zerez-numbers/): forms, parsing, error messages
+- [Certificate status](https://hupe1980.github.io/zerez/docs/certificate-status/): what each status means for each use
+- [Ask the register](https://hupe1980.github.io/zerez/docs/register/): lookup and search, fields of an entry, errors, your own HTTP client
+- [Command line](https://hupe1980.github.io/zerez/docs/command/): all commands, JSON, exit codes
+- [Limits and sources](https://hupe1980.github.io/zerez/docs/limits-and-sources/): what it does not decide, edition, sources
+
+## Auf Deutsch
+
+- [Dokumentation](https://hupe1980.github.io/zerez/de/docs/): dieselben Seiten auf Deutsch
+- [Welcher Nachweis](https://hupe1980.github.io/zerez/de/docs/welcher-nachweis/): wann eine Anlage ein Anlagenzertifikat braucht
+- [NELEV und ZEREZ](https://hupe1980.github.io/zerez/de/docs/nelev-und-zerez/): Pflichten, Fristen, Begriffe
+
+## Optional
+
+- [Rust API](https://docs.rs/zerez)
+- [Python package](https://pypi.org/project/zerez/)
+- [Source code](https://github.com/hupe1980/zerez)

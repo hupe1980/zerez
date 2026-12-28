@@ -9,22 +9,67 @@ on:
 permissions:
   contents: read
 
+env:
+  RUSTFLAGS: -D warnings
+  CARGO_TERM_COLOR: always
+
+# Actions are pinned by commit; the comment names the release.
 jobs:
-  rust:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cargo test --locked
+      - run: cargo test --locked --all-features
+      - run: cargo test --locked --features serde
+      - run: cargo test --locked --features register
+      - run: cargo test --locked --features client
+      - run: cargo test --locked --release --test hostile -- --ignored
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets --all-features
+      - run: cargo doc --locked --no-deps --all-features
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - run: cargo package --locked
+
+  msrv-and-no-std:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: rustup toolchain install 1.85.0 --profile minimal
-      - run: cargo +1.85.0 test --locked
-      - run: cargo test --locked
-      - run: cargo fmt --all --check
-      - run: cargo clippy --locked --all-targets -- -D warnings
-      - run: cargo doc --locked --no-deps
-        env:
-          RUSTDOCFLAGS: -Dwarnings
-      - run: cargo package --locked
+      - run: cargo +1.85.0 test --locked --all-features
+      - run: rustup target add thumbv7em-none-eabihf
+      - run: cargo build --locked --target thumbv7em-none-eabihf
+      - run: cargo build --locked --features serde,register --target thumbv7em-none-eabihf
+
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install nightly --profile minimal
+      - run: cargo install --locked cargo-fuzz
+      - run: cargo +nightly fuzz run parse -- -max_total_time=60 -timeout=5
+      - run: cargo +nightly fuzz run register -- -max_total_time=60 -timeout=5
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install zola
+        run: |
+          set -euo pipefail
+          VERSION=0.23.4
+          curl -sSfL "https://github.com/getzola/zola/releases/download/v${VERSION}/zola-v${VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar xz -C /usr/local/bin zola
+      - run: zola --root site build
 
   deny:
     runs-on: ubuntu-latest
@@ -33,26 +78,3 @@ jobs:
         with:
           persist-credentials: false
       - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
-
-  python:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.11'
-      - name: The crate and the package have one version
-        run: |
-          crate=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)
-          package=$(sed -n 's/^version = "\(.*\)"/\1/p' python/pyproject.toml)
-          [ "$crate" = "$package" ]
-      - run: python -m pip install build twine
-      - run: python -m build --outdir dist python
-      - run: python -m twine check --strict dist/*
-      - run: python -m pip install dist/*.whl && python -c 'import zerez'
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: python
-          path: dist/
