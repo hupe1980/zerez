@@ -1,0 +1,30 @@
+[package]
+name = "zerez-python"
+version.workspace = true
+edition = "2024"
+rust-version = "1.85"
+description = "Python bindings for zerez"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/hupe1980/zerez"
+readme = "README.md"
+publish = false
+include = ["/src", "/zerez/*.py", "/zerez/*.pyi", "/zerez/py.typed", "/licenses", "/pyproject.toml", "/README.md"]
+
+[lib]
+name = "zerez_python"
+crate-type = ["cdylib"]
+
+[dependencies]
+# One stable-ABI wheel per target for CPython 3.11 and later.
+pyo3 = { version = "0.30", features = ["abi3-py311"] }
+zerez = { path = "..", features = ["register"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"

@@ -1,0 +1,54 @@
+{
+ "data": {
+  "unitOverview": {
+   "totalCount": 3,
+   "items": [
+    {
+     "unitCode": "ZE-FAHM-M3SD-0001",
+     "certificateNumber": "U24-1059",
+     "certificateTypeName": "Certificate",
+     "certificateValidityStatusName": "Withdrawn (not replaced)",
+     "certificateIssueDate": "2024-11-07T00:00:00.000Z",
+     "validityStartDate": "1900-01-01T03:17:16.873Z",
+     "validityEndDate": "1900-01-01T03:17:16.873Z",
+     "certificateHolderName": "Pramac Storage Systems GmbH",
+     "modelName": "422P050",
+     "category": "STORAGE_INVERTER",
+     "maxActivePower": 50,
+     "is4105": true,
+     "certificateNormIssueDateDescriptions": "VDE-AR-N 4105:2018-11"
+    },
+    {
+     "unitCode": "ZE-FAHM-M3SD-0002",
+     "certificateNumber": "U24-1059",
+     "certificateTypeName": "Certificate",
+     "certificateValidityStatusName": "Withdrawn (not replaced)",
+     "certificateIssueDate": "2024-11-07T00:00:00.000Z",
+     "validityStartDate": "1900-01-01T03:17:16.873Z",
+     "validityEndDate": "1900-01-01T03:17:16.873Z",
+     "certificateHolderName": "Pramac Storage Systems GmbH",
+     "modelName": "422P090",
+     "category": "STORAGE_INVERTER",
+     "maxActivePower": 90.6,
+     "is4105": true,
+     "certificateNormIssueDateDescriptions": "VDE-AR-N 4105:2018-11"
+    },
+    {
+     "unitCode": "ZE-FAHM-M3SD-0003",
+     "certificateNumber": "U24-1059",
+     "certificateTypeName": "Certificate",
+     "certificateValidityStatusName": "Withdrawn (not replaced)",
+     "certificateIssueDate": "2024-11-07T00:00:00.000Z",
+     "validityStartDate": "1900-01-01T03:17:16.873Z",
+     "validityEndDate": "1900-01-01T03:17:16.873Z",
+     "certificateHolderName": "Pramac Storage Systems GmbH",
+     "modelName": "423P090",
+     "category": "STORAGE_INVERTER",
+     "maxActivePower": 90.6,
+     "is4105": true,
+     "certificateNormIssueDateDescriptions": "VDE-AR-N 4105:2018-11"
+    }
+   ]
+  }
+ }
+}

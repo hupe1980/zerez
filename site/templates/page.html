@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": {{ page.extra.h1 | default(value=page.title) | json_encode | safe }},
+      {% if page.updated %}"dateModified": {{ page.updated | json_encode | safe }},{% endif %}
+      "image": {{ get_url(path=trans(key="og_image", lang=lang)) | json_encode | safe }},
+      "author": { "@type": "Person", "name": {{ config.author | json_encode | safe }}, "url": "https://github.com/hupe1980" },
+      "description": {{ page.description | default(value=config.description) | json_encode | safe }},
+      "url": {{ page.permalink | json_encode | safe }},
+      "inLanguage": {{ lang | json_encode | safe }},
+      "isPartOf": { "@type": "WebSite", "name": {{ config.title | json_encode | safe }}, "url": {{ get_url(path='@/_index.md', lang=lang) | json_encode | safe }} },
+      "about": { "@type": "SoftwareSourceCode", "name": {{ config.extra.crate_name | json_encode | safe }}, "codeRepository": {{ config.extra.repository | json_encode | safe }}, "programmingLanguage": ["Rust", "Python"] }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ config.title | json_encode | safe }}, "item": {{ get_url(path='@/_index.md', lang=lang) | json_encode | safe }} },
+        { "@type": "ListItem", "position": 2, "name": {{ trans(key="documentation", lang=lang) | json_encode | safe }}, "item": {{ get_url(path='@/docs/_index.md', lang=lang) | json_encode | safe }} },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | json_encode | safe }}, "item": {{ page.permalink | json_encode | safe }} }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <div class="docs">
+    {% include "_toc.html" %}
+    <article>
+      <nav class="crumbs" aria-label="{{ trans(key="breadcrumb", lang=lang) }}">
+        <a href="{{ get_url(path='@/docs/_index.md', lang=lang) }}">{{ trans(key="docs", lang=lang) }}</a> <span aria-hidden="true">/</span> <span aria-current="page">{{ page.title }}</span>
+      </nav>
+      <header>
+        <h1>{{ page.extra.h1 | default(value=page.title) }}</h1>
+        {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+      </header>
+      {{ page.content | safe }}
+      <p class="edit"><a href="{{ config.extra.repository }}/edit/main/site/content/{{ page.relative_path }}">{{ trans(key="edit_page", lang=lang) }}</a></p>
+      <nav class="pager" aria-label="{{ trans(key="pager", lang=lang) }}">
+        <span>{% if page.lower %}<a rel="prev" href="{{ page.lower.permalink }}"><small>{{ trans(key="previous", lang=lang) }}</small>{{ page.lower.title }}</a>{% endif %}</span>
+        <span>{% if page.higher %}<a rel="next" href="{{ page.higher.permalink }}"><small>{{ trans(key="next", lang=lang) }}</small>{{ page.higher.title }}</a>{% endif %}</span>
+      </nav>
+    </article>
+    {% if page.toc | length > 2 %}
+    <nav class="on-this-page" aria-label="{{ trans(key="on_this_page", lang=lang) }}">
+      <h2>{{ trans(key="on_this_page", lang=lang) }}</h2>
+      <ol>{% for h in page.toc %}<li><a href="{{ h.permalink | safe }}">{{ h.title }}</a></li>{% endfor %}</ol>
+    </nav>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

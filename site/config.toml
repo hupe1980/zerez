@@ -1,0 +1,98 @@
+base_url = "https://hupe1980.github.io/zerez"
+title = "zerez"
+description = "Which proof does a solar, wind or storage plant in Germany need under NELEV? zerez cites the paragraph and checks ZEREZ certificates."
+default_language = "en"
+author = "hupe1980"
+
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+# Under /zerez/ nobody reads a robots.txt: it counts only at the root of a host.
+generate_robots_txt = false
+minify_html = true
+
+[link_checker]
+internal_level = "error"
+
+[markdown]
+insert_anchor_links = "right"
+smart_punctuation = false
+bottom_footnotes = true
+
+[markdown.highlighting]
+style = "class"
+# High contrast: comments hold the output of an example, so they must be readable.
+light_theme = "github-light-high-contrast"
+dark_theme = "github-dark-high-contrast"
+
+[extra]
+msrv = "1.85"
+repository = "https://github.com/hupe1980/zerez"
+crate_name = "zerez"
+crates_io = "https://crates.io/crates/zerez"
+docs_rs = "https://docs.rs/zerez"
+pypi = "https://pypi.org/project/zerez/"
+license = "MIT OR Apache-2.0"
+
+# The words of the templates. Landing copy is in the front matter of content/_index*.md.
+[translations]
+title_long = "zerez: NELEV proof and ZEREZ certificate checks"
+og_image = "og.png"
+og_locale = "en_US"
+skip = "Skip to content"
+home = "zerez home"
+nav_main = "Main"
+docs = "Docs"
+documentation = "Documentation"
+overview = "Overview"
+project = "Project"
+language = "Language"
+source_code = "Source code"
+api_reference = "API reference"
+changelog = "Changelog"
+security = "Security"
+report_issue = "Report an issue"
+about = "NELEV proofs and ZEREZ certificates for Rust, Python and the command line."
+independent = "Independent of the register and its operator. Not legal advice."
+breadcrumb = "Breadcrumb"
+on_this_page = "On this page"
+edit_page = "Edit this page on GitHub"
+pager = "Previous and next page"
+previous = "Previous"
+next = "Next"
+copy = "Copy"
+copied = "Copied"
+copy_failed = "Press Ctrl+C"
+
+[languages.de]
+title = "zerez"
+description = "Welchen Nachweis braucht eine Solar-, Wind- oder Speicheranlage nach NELEV? zerez nennt den Paragrafen und prüft Zertifikate in ZEREZ."
+
+[languages.de.translations]
+title_long = "zerez: NELEV-Nachweis und ZEREZ-Zertifikate prüfen"
+og_image = "og.de.png"
+og_locale = "de_DE"
+skip = "Zum Inhalt"
+home = "zerez Startseite"
+nav_main = "Hauptmenü"
+docs = "Doku"
+documentation = "Dokumentation"
+overview = "Übersicht"
+project = "Projekt"
+language = "Sprache"
+source_code = "Quellcode"
+api_reference = "API-Referenz"
+changelog = "Änderungen (englisch)"
+security = "Sicherheit (englisch)"
+report_issue = "Fehler melden"
+about = "NELEV-Nachweise und ZEREZ-Zertifikate für Rust, Python und die Kommandozeile."
+independent = "Unabhängig vom Register und seinem Betreiber. Keine Rechtsberatung."
+breadcrumb = "Brotkrumen"
+on_this_page = "Auf dieser Seite"
+edit_page = "Diese Seite auf GitHub bearbeiten"
+pager = "Vorherige und nächste Seite"
+previous = "Zurück"
+next = "Weiter"
+copy = "Kopieren"
+copied = "Kopiert"
+copy_failed = "Strg+C drücken"

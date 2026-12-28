@@ -1,0 +1,14 @@
+{
+ "data": {
+  "certificates": {
+   "items": [
+    {
+     "replacedByCertificate": {
+      "certificateCode": "ZE-BSXS-GFZP"
+     },
+     "extendedByCertificate": null
+    }
+   ]
+  }
+ }
+}

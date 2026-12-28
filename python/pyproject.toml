@@ -1,30 +1,76 @@
 [build-system]
-requires = ["hatchling>=1.27,<2"]
-build-backend = "hatchling.build"
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
 
 [project]
 name = "zerez"
-version = "0.0.1"
-description = "ZEREZ for Python: the German register of unit and component certificates, and the proofs a generating plant needs under NELEV"
-readme = "README.md"
+# Maturin resolves the Python README when building a wheel from the sdist.
+dynamic = ["version", "readme"]
+description = "Which proof a German power plant needs under NELEV, cited by paragraph; ZEREZ numbers, certificate status and register lookup"
 requires-python = ">=3.11"
 license = "MIT OR Apache-2.0"
-license-files = ["LICENSE-*"]
+# Copies of the repository's files (`just python` checks they are identical).
+license-files = ["licenses/*"]
+authors = [{ name = "hupe1980" }]
 keywords = ["zerez", "nelev", "energy", "germany", "grid connection"]
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
     "Intended Audience :: Developers",
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Rust",
     "Topic :: Scientific/Engineering",
     "Typing :: Typed",
 ]
-dependencies = []
+
+[project.scripts]
+zerez = "zerez.__main__:main"
 
 [project.urls]
+Homepage = "https://hupe1980.github.io/zerez/"
+Documentation = "https://hupe1980.github.io/zerez/docs/python/"
 Repository = "https://github.com/hupe1980/zerez"
 Changelog = "https://github.com/hupe1980/zerez/blob/main/CHANGELOG.md"
+Issues = "https://github.com/hupe1980/zerez/issues"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/zerez"]
+[tool.maturin]
+module-name = "zerez._native"
+features = ["pyo3/extension-module"]
+locked = true
+# A locally built extension or bytecode must never reach a wheel or the sdist.
+exclude = ["**/dist/**", "**/*.whl", "**/*.tar.gz", "**/__pycache__/**", "**/*.pyc", "**/*.so", "**/*.pyd", "**/*.dylib"]
+
+[tool.pytest.ini_options]
+markers = ["live: asks the real register (just live)"]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config -m 'not live'"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "RUF"]
+
+[tool.mypy]
+strict = true
+
+# `just python`: build, test, type-check.
+[dependency-groups]
+dev = [
+    "maturin>=1.16,<2",
+    "mypy>=1.18",
+    "pytest>=8.4",
+    "ruff>=0.13",
+]
+
+[tool.uv]
+# Rebuild when the Rust sources change, not only this file.
+cache-keys = [{ file = "pyproject.toml" }, { file = "Cargo.toml" }, { file = "src/**/*.rs" }, { file = "../Cargo.toml" }, { file = "../src/**/*.rs" }]

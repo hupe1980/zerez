@@ -26,3 +26,6 @@ __pycache__/
 .venv/
 /python/dist/
 /python/target/
+*.so
+*.pyd
+*.dylib

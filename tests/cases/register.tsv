@@ -1,0 +1,10 @@
+unit	kind	status	valid_from	valid_until	issued	kilowatts	low_voltage	first_connection	in_operation
+ZE-03XE-6IF6-0001	certificate	valid	2023-11-06	no_end	2023-11-06	100	true	usable	usable
+ZE-0GUN-NXIT-0001	certificate	expired	2022-08-12	2027-08-04	2022-08-12	185	false	not_usable	usable
+ZE-BSXS-WN2U-0001	certificate	replaced	2024-03-22	2029-03-21	2024-03-22	355	false	not_usable	person_decides
+ZE-FAHM-M3SD-0001	certificate	withdrawn	2024-11-07	no_end	2024-11-07	50	true	not_usable	person_decides
+ZE-KAXY-0FY3-0003	certificate	expired	2026-04-29	2031-04-29	2026-04-29	30	false	not_usable	usable
+ZE-MT67-YTOD-0001	certificate	invalid	2024-01-24	no_end	2024-01-24	125	true	not_usable	not_usable
+ZE-N29R-0PVI-0001	certificate	valid	2021-05-18	no_end	2021-05-18	20	true	usable	usable
+ZE-NICT-J0DE-0001	prototype	expired	2024-07-05	2026-07-04	2024-07-05	-	false	person_decides	person_decides
+ZE-ZO5O-CC92-0001	declaration	valid	-	-	2024-03-19	48	false	person_decides	person_decides

@@ -1,0 +1,89 @@
+kind	status	valid_from	valid_until	use	day	verdict	reason	citation
+certificate	"ungültig"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	invalid	NELEV § 5(4)
+declaration	"ungültig"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	invalid	-
+prototype	"ungültig"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	invalid	-
+unknown	"ungültig"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	invalid	-
+certificate	""	2024-01-01	2026-12-31	first_connection	2026-06-15	unknown	unknown_status	-
+certificate	"vermutlich gültig"	2024-01-01	2026-12-31	first_connection	2026-06-15	unknown	unknown_status	-
+certificate	"gültig bis 2030"	2024-01-01	2026-12-31	first_connection	2026-06-15	unknown	unknown_status	-
+certificate	"gültig (erweitert durch X)"	2024-01-01	2026-12-31	first_connection	2026-06-15	unknown	unknown_status	-
+certificate	"gültig (erweitert durch ZE-R018-RV36"	2024-01-01	2026-12-31	first_connection	2026-06-15	unknown	unknown_status	-
+certificate	"Valid / Ongoing"	2024-01-01	2026-12-31	first_connection	2026-06-15	usable	valid	-
+certificate	"Valid"	2024-01-01	2026-12-31	first_connection	2026-06-15	usable	valid	-
+certificate	"Valid (Extended By)"	2024-01-01	2026-12-31	first_connection	2026-06-15	usable	valid	-
+certificate	"Expired / Invalid"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	expired	NELEV § 5(5) s. 2
+certificate	"Expired / Invalid"	2024-01-01	2026-12-31	in_operation	2026-06-15	usable	expired	NELEV § 5(5) s. 1
+certificate	"Void"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	invalid	NELEV § 5(4)
+certificate	"Void"	2024-01-01	2026-12-31	in_operation	2026-06-15	not_usable	invalid	NELEV § 6(2) s. 1 no. 2
+certificate	"Withdrawn (not replaced)"	2024-01-01	2026-12-31	in_operation	2026-06-15	person_decides	withdrawn	-
+certificate	"Withdrawn (replaced by)"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	replaced	-
+certificate	"Not valid"	2024-01-01	2026-12-31	first_connection	2026-06-15	unknown	unknown_status	-
+certificate	"Invalid / Ongoing"	2024-01-01	2026-12-31	first_connection	2026-06-15	unknown	unknown_status	-
+unknown	"gültig"	2024-01-01	2026-12-31	first_connection	2026-06-15	unknown	unknown_kind	-
+declaration	"gültig"	2024-01-01	2026-12-31	first_connection	2026-06-15	person_decides	not_a_certificate	-
+prototype	"gültig"	2024-01-01	2026-12-31	first_connection	2026-06-15	person_decides	not_a_certificate	-
+certificate	"zurückgezogen (nicht ersetzt)"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	withdrawn	-
+certificate	"Zurückgezogen (Nicht ersetzt)"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	withdrawn	-
+certificate	"zurückgezogen (ersetzt durch ZE-R018-RV36)"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	replaced	-
+certificate	"zurückgezogen (ersetzt durch …)"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	replaced	-
+certificate	"zurückgezogen (ersetzt durch )"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	replaced	-
+certificate	"ungültig"	2024-01-01	2026-12-31	in_operation	2026-06-15	not_usable	invalid	NELEV § 6(2) s. 1 no. 2
+declaration	"ungültig"	2024-01-01	2026-12-31	in_operation	2026-06-15	not_usable	invalid	-
+prototype	"ungültig"	2024-01-01	2026-12-31	in_operation	2026-06-15	not_usable	invalid	-
+unknown	"ungültig"	2024-01-01	2026-12-31	in_operation	2026-06-15	not_usable	invalid	-
+certificate	""	2024-01-01	2026-12-31	in_operation	2026-06-15	unknown	unknown_status	-
+certificate	"vermutlich gültig"	2024-01-01	2026-12-31	in_operation	2026-06-15	unknown	unknown_status	-
+certificate	"gültig bis 2030"	2024-01-01	2026-12-31	in_operation	2026-06-15	unknown	unknown_status	-
+certificate	"gültig (erweitert durch X)"	2024-01-01	2026-12-31	in_operation	2026-06-15	unknown	unknown_status	-
+certificate	"gültig (erweitert durch ZE-R018-RV36"	2024-01-01	2026-12-31	in_operation	2026-06-15	unknown	unknown_status	-
+certificate	"Valid"	2024-01-01	2026-12-31	in_operation	2026-06-15	usable	valid	-
+unknown	"gültig"	2024-01-01	2026-12-31	in_operation	2026-06-15	unknown	unknown_kind	-
+declaration	"gültig"	2024-01-01	2026-12-31	in_operation	2026-06-15	person_decides	not_a_certificate	-
+prototype	"gültig"	2024-01-01	2026-12-31	in_operation	2026-06-15	person_decides	not_a_certificate	-
+certificate	"zurückgezogen (nicht ersetzt)"	2024-01-01	2026-12-31	in_operation	2026-06-15	person_decides	withdrawn	-
+certificate	"Zurückgezogen (Nicht ersetzt)"	2024-01-01	2026-12-31	in_operation	2026-06-15	person_decides	withdrawn	-
+certificate	"zurückgezogen (ersetzt durch ZE-R018-RV36)"	2024-01-01	2026-12-31	in_operation	2026-06-15	person_decides	replaced	-
+certificate	"zurückgezogen (ersetzt durch …)"	2024-01-01	2026-12-31	in_operation	2026-06-15	person_decides	replaced	-
+certificate	"zurückgezogen (ersetzt durch )"	2024-01-01	2026-12-31	in_operation	2026-06-15	person_decides	replaced	-
+certificate	"gültig"	2024-01-01	2026-12-31	first_connection	2026-06-15	usable	valid	-
+certificate	"gültig"	2024-01-01	2026-12-31	in_operation	2026-06-15	usable	valid	-
+certificate	"GÜLTIG"	2024-01-01	2026-12-31	first_connection	2026-06-15	usable	valid	-
+certificate	"GÜLTIG"	2024-01-01	2026-12-31	in_operation	2026-06-15	usable	valid	-
+certificate	" gültig "	2024-01-01	2026-12-31	first_connection	2026-06-15	usable	valid	-
+certificate	" gültig "	2024-01-01	2026-12-31	in_operation	2026-06-15	usable	valid	-
+certificate	"gültig (erweitert durch ze-r018-rv36)"	2024-01-01	2026-12-31	first_connection	2026-06-15	usable	valid	-
+certificate	"gültig (erweitert durch ze-r018-rv36)"	2024-01-01	2026-12-31	in_operation	2026-06-15	usable	valid	-
+certificate	"gültig (erweitert durch ZE-R018-RV36-0001)"	2024-01-01	2026-12-31	first_connection	2026-06-15	usable	valid	-
+certificate	"gültig (erweitert durch ZE-R018-RV36-0001)"	2024-01-01	2026-12-31	in_operation	2026-06-15	usable	valid	-
+certificate	"gültig (erweitert durch ...)"	2024-01-01	2026-12-31	first_connection	2026-06-15	usable	valid	-
+certificate	"gültig (erweitert durch ...)"	2024-01-01	2026-12-31	in_operation	2026-06-15	usable	valid	-
+certificate	"gültig"	2024-01-01	2026-12-31	first_connection	2024-01-01	usable	valid	-
+certificate	"gültig"	2024-01-01	2026-12-31	first_connection	2026-12-31	usable	valid	-
+certificate	"gültig"	2024-01-01	2026-12-31	first_connection	2027-01-01	not_usable	expired	NELEV § 5(5) s. 2
+certificate	"gültig"	2024-01-01	2026-12-31	in_operation	2027-01-01	usable	expired	NELEV § 5(5) s. 1
+certificate	"gültig"	2024-01-01	2026-12-31	first_connection	2023-12-31	not_usable	not_yet_valid	-
+certificate	"abgelaufen"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	expired	NELEV § 5(5) s. 2
+certificate	"abgelaufen"	-	-	first_connection	2026-06-15	not_usable	expired	NELEV § 5(5) s. 2
+certificate	"abgelaufen"	2024-01-01	2026-12-31	in_operation	2026-06-15	usable	expired	NELEV § 5(5) s. 1
+certificate	"abgelaufen"	-	-	in_operation	2026-06-15	usable	expired	NELEV § 5(5) s. 1
+certificate	"gültig"	-	-	first_connection	2026-06-15	person_decides	missing_date	-
+certificate	"gültig"	2024-01-01	-	first_connection	2026-06-15	person_decides	missing_date	-
+certificate	"gültig"	-	2026-12-31	first_connection	2026-06-15	person_decides	missing_date	-
+certificate	"gültig"	-	2026-12-31	first_connection	2027-01-01	not_usable	expired	NELEV § 5(5) s. 2
+certificate	"gültig"	2024-01-01	-	first_connection	2023-12-31	not_usable	not_yet_valid	-
+certificate	"gültig"	-	-	in_operation	2026-06-15	usable	valid	-
+certificate	"gültig"	2024-01-01	no_end	first_connection	2026-06-15	usable	valid	-
+certificate	"gültig"	2026-06-15	no_end	first_connection	2026-06-15	usable	valid	-
+certificate	"gültig"	2026-06-15	no_end	first_connection	2026-06-14	not_usable	not_yet_valid	-
+certificate	"gültig"	-	no_end	first_connection	2026-06-15	person_decides	missing_date	-
+certificate	"gültig"	2024-01-01	no_end	in_operation	2026-06-15	usable	valid	-
+certificate	"abgelaufen"	2024-01-01	no_end	first_connection	2026-06-15	not_usable	marked_expired	-
+certificate	"abgelaufen"	2024-01-01	no_end	in_operation	2026-06-15	usable	marked_expired	-
+certificate	"ungültig"	2024-01-01	no_end	first_connection	2026-06-15	not_usable	invalid	NELEV § 5(4)
+certificate	"Zurückgezogen"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	withdrawn	-
+certificate	"Zurückgezogen"	2024-01-01	2026-12-31	in_operation	2026-06-15	person_decides	withdrawn	-
+certificate	"Ersetzt"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	replaced	-
+certificate	"Ersetzt"	2024-01-01	2026-12-31	in_operation	2026-06-15	person_decides	replaced	-
+certificate	"zurückgezogen (ersetzt durch)"	2024-01-01	2026-12-31	first_connection	2026-06-15	not_usable	replaced	-
+certificate	"zurückgezogen (ersetzt durch)"	2024-01-01	2026-12-31	in_operation	2026-06-15	person_decides	replaced	-
+certificate	"ersetzt durch"	2024-01-01	2026-12-31	first_connection	2026-06-15	unknown	unknown_status	-

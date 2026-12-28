@@ -1,0 +1,99 @@
+{
+ "data": {
+  "unitOverview": {
+   "totalCount": 6,
+   "items": [
+    {
+     "unitCode": "ZE-KAXY-0FY3-0003",
+     "certificateNumber": "968/GI 2311.01/26",
+     "certificateTypeName": "Certificate",
+     "certificateValidityStatusName": "Expired / Invalid",
+     "certificateIssueDate": "2026-04-29T00:00:00.000Z",
+     "validityStartDate": "2026-04-29T00:00:00.000Z",
+     "validityEndDate": "2031-04-29T00:00:00.000Z",
+     "certificateHolderName": "Ningbo Deye Inverter Technology Co., Ltd.",
+     "modelName": "SUN-30K-SG01HP3-EU-BM3",
+     "category": "INVERTER",
+     "maxActivePower": 30,
+     "is4105": false,
+     "certificateNormIssueDateDescriptions": "VDE-AR-N 4110:2023-09"
+    },
+    {
+     "unitCode": "ZE-KAXY-0FY3-0004",
+     "certificateNumber": "968/GI 2311.01/26",
+     "certificateTypeName": "Certificate",
+     "certificateValidityStatusName": "Expired / Invalid",
+     "certificateIssueDate": "2026-04-29T00:00:00.000Z",
+     "validityStartDate": "2026-04-29T00:00:00.000Z",
+     "validityEndDate": "2031-04-29T00:00:00.000Z",
+     "certificateHolderName": "Ningbo Deye Inverter Technology Co., Ltd.",
+     "modelName": "SUN-30K-SG01HP3-EU-BM3-X1",
+     "category": "INVERTER",
+     "maxActivePower": 30,
+     "is4105": false,
+     "certificateNormIssueDateDescriptions": "VDE-AR-N 4110:2023-09"
+    },
+    {
+     "unitCode": "ZE-KAXY-2VDU-0002",
+     "certificateNumber": "968/GI 2044.00/24",
+     "certificateTypeName": "Prototype Confirmation",
+     "certificateValidityStatusName": "Expired / Invalid",
+     "certificateIssueDate": "2024-05-07T03:17:16.873Z",
+     "validityStartDate": "2024-05-07T03:17:16.873Z",
+     "validityEndDate": "2026-05-07T03:17:16.873Z",
+     "certificateHolderName": "Ningbo Deye Inverter Technology Co., Ltd.",
+     "modelName": "SUN-30K-SG01HP3-EU-BM3",
+     "category": "INVERTER",
+     "maxActivePower": 33,
+     "is4105": false,
+     "certificateNormIssueDateDescriptions": "VDE-AR-N 4110:2023-09"
+    },
+    {
+     "unitCode": "ZE-KAXY-C4RP-0002",
+     "certificateNumber": "A3 50568669 0001",
+     "certificateTypeName": "Certificate",
+     "certificateValidityStatusName": "Valid / Ongoing",
+     "certificateIssueDate": "2022-12-16T03:17:16.873Z",
+     "validityStartDate": "1900-01-01T03:17:16.873Z",
+     "validityEndDate": "1900-01-01T03:17:16.873Z",
+     "certificateHolderName": "Ningbo Deye Inverter Technology Co., Ltd.",
+     "modelName": "SUN-30K-SG01HP3-EU-BM3",
+     "category": "INVERTER",
+     "maxActivePower": 33,
+     "is4105": true,
+     "certificateNormIssueDateDescriptions": "VDE-AR-N 4105:2018-11"
+    },
+    {
+     "unitCode": "ZE-KAXY-J235-0003",
+     "certificateNumber": "A3 50681651 0001",
+     "certificateTypeName": "Certificate",
+     "certificateValidityStatusName": "Valid / Ongoing",
+     "certificateIssueDate": "2025-06-16T00:00:00.000Z",
+     "validityStartDate": "1900-01-01T03:17:16.873Z",
+     "validityEndDate": "1900-01-01T03:17:16.873Z",
+     "certificateHolderName": "Ningbo Deye Inverter Technology Co., Ltd.",
+     "modelName": "SUN-30K-SG02HP3-EU-AM3",
+     "category": "INVERTER",
+     "maxActivePower": 30,
+     "is4105": true,
+     "certificateNormIssueDateDescriptions": "VDE-AR-N 4105:2018-11"
+    },
+    {
+     "unitCode": "ZE-KAXY-YLSY-0004",
+     "certificateNumber": "A3 50644085 0001",
+     "certificateTypeName": "Certificate",
+     "certificateValidityStatusName": "Valid / Ongoing",
+     "certificateIssueDate": "2024-08-26T03:17:16.873Z",
+     "validityStartDate": "1900-01-01T03:17:16.873Z",
+     "validityEndDate": "1900-01-01T03:17:16.873Z",
+     "certificateHolderName": "Ningbo Deye Inverter Technology Co., Ltd.",
+     "modelName": "SUN-30K-G04",
+     "category": "INVERTER",
+     "maxActivePower": 33,
+     "is4105": true,
+     "certificateNormIssueDateDescriptions": "VDE-AR-N 4105:2018-11"
+    }
+   ]
+  }
+ }
+}
