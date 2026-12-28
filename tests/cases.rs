@@ -4,8 +4,8 @@
 use std::fmt::Debug;
 
 use zerez::{
-    Certificate, CertificateNumber, ConnectionPoint, Eaav, Kind, Number, Plant, Proof, Status, UnitNumber,
-    Use, ValidUntil, Voltage,
+    Certificate, CertificateNumber, ConnectionPoint, Document, Eaav, Kind, Number, Plant, Proof, Status,
+    UnitNumber, Use, ValidUntil, Voltage, civil::date,
 };
 
 /// The rows without the heading, each with `N` columns.
@@ -145,4 +145,73 @@ fn uses() {
         assert_eq!((snake(got.verdict).as_str(), snake(got.reason).as_str()), (verdict, reason), "{row:?}");
         assert_eq!(got.citation().unwrap_or("-"), citation, "{row:?}");
     }
+}
+
+/// What a person reads.
+#[test]
+fn sentences() {
+    let point = |solar, storage, feed_in, voltage| connection_point("0", solar, storage, feed_in, voltage);
+    let proof = |solar, storage, feed_in, voltage| {
+        point(solar, storage, feed_in, voltage).proof(Plant::NonSynchronous).unwrap().to_string()
+    };
+    const START: &str = "a plant certificate and a declaration of conformity, because ";
+    for (got, because) in [
+        (
+            proof("400", "200", "300", "medium"),
+            "feed-in is 30 kW and installed power 100 kW over the limit of the simpler proof (NELEV § 2(2), (2a))",
+        ),
+        (
+            proof("400", "0", "300", "medium"),
+            "feed-in is 30 kW over the limit of the simpler proof (NELEV § 2(2), (2a))",
+        ),
+        (
+            proof("400", "0", "270", "low"),
+            "installed power is 130 kW over the limit of the simpler proof; ask the grid operator, because \
+             VDE-AR-N 4105:2026-03 requires one at low voltage only above 500 kW (NELEV § 2(2), (2a))",
+        ),
+    ] {
+        assert_eq!(got, format!("{START}{because}"));
+    }
+
+    const SETTINGS: &str =
+        "the low-voltage rules with the frequency settings of the medium-voltage rules, island detection off";
+    for (feed_in, storage, rest) in [
+        ("270", "0", " (EAAV § 3(1))"),
+        ("270", "130", ", and a decoupling protection for the whole connection point (EAAV § 3(1), (2))"),
+        (
+            "200",
+            "130",
+            ", a decoupling protection for the whole connection point, and monitoring of the feed-in under the \
+             medium-voltage rules, because it is below 54 % of the installed power (EAAV § 3(1), (2))",
+        ),
+    ] {
+        let got = point("270", storage, feed_in, "medium").eaav().unwrap();
+        assert_eq!(got.to_string(), format!("{SETTINGS}{rest}"));
+    }
+
+    let certificate = Certificate {
+        kind: Kind::Certificate,
+        status: Status::Valid,
+        valid_from: Some(date(2024, 1, 1)),
+        valid_until: ValidUntil::Day(date(2026, 12, 31)),
+    };
+    assert_eq!(
+        certificate.usable_for(Use::FirstConnection, date(2027, 1, 1)).to_string(),
+        "not usable: the certificate has expired (NELEV § 5(5) s. 2)"
+    );
+    assert_eq!(
+        certificate.usable_for(Use::InOperation, date(2023, 12, 31)).to_string(),
+        "a person decides: the certificate is not valid yet"
+    );
+}
+
+#[test]
+fn documents_and_counters() {
+    let names = |document: Document| (document.to_string(), document.german());
+    assert_eq!(names(Document::PlantCertificate), ("plant certificate".into(), "Anlagenzertifikat"));
+    assert_eq!(
+        names(Document::ProtectionTest),
+        ("test record of the decoupling protection".into(), "Prüfprotokoll für den Entkupplungsschutz")
+    );
+    assert_eq!("ZE-R018-RV36-0420".parse::<UnitNumber>().unwrap().counter(), 420);
 }

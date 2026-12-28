@@ -68,6 +68,7 @@ hinter dem Punkt, auch für eine vom Typ A:
 |---|---|---|
 | 135 bis 270 kW | Frequenzeinstellungen nach den Regeln für die Mittelspannung; Inselnetzerkennung aus | § 3 Abs. 1 |
 | über 270 bis 500 kW | dasselbe und ein übergeordneter Entkupplungsschutz | § 3 Abs. 1, 2 |
+| ebenso, Einspeisung unter 54 % davon | dasselbe und eine Überwachung der Einspeisung nach den Regeln für die Mittelspannung | § 3 Abs. 1, 2 |
 
 ```python
 from zerez import ConnectionPoint
@@ -81,8 +82,9 @@ print(point.eaav.kind, point.eaav.citation)
 # settings_and_protection EAAV § 3(1), (2)
 ```
 
-Liegt die vereinbarte Einspeisung unter 54 % der installierten Leistung, muss ihre Überwachung den
-Regeln für die Mittelspannung folgen (§ 3 Abs. 2 S. 1 Nr. 2).
+In der dritten Zeile heißt `kind` `settings_protection_and_monitoring` (§ 3 Abs. 2 S. 1 Nr. 2). Bei
+500 kW installierter Leistung und 270 kW Einspeisung gilt sie gerade noch nicht: 270 sind 54 % von 500.
+Speicher zählen hier mit, wie im Hinweis des VDE FNN.
 
 ## Wie weit ist es bis zum einfachen Nachweis?
 

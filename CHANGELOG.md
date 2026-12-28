@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 (2026-12-28)
+
+- **Fixed:** for a plant in operation, a certificate was "usable" even before its first day. Now a
+  person decides (`not_yet_valid`).
+- **EAAV:** new answer `SettingsProtectionAndMonitoring`, in Python
+  `settings_protection_and_monitoring`, where the agreed feed-in is below 54 % of the installed
+  power. It was `SettingsAndProtection`.
+
 ## 0.1.0 (2026-12-28)
 
 The first release with functions, for Rust, Python and the command line.

@@ -15,9 +15,9 @@ gebraucht wird und an welchem Tag.
 
 | Im Register steht | Erster Netzanschluss | Anlage in Betrieb |
 |---|---|---|
-| gültig | verwendbar, innerhalb der Laufzeit | verwendbar |
-| gültig (erweitert durch …) | verwendbar, innerhalb der Laufzeit | verwendbar |
-| abgelaufen | nicht verwendbar, § 5 Abs. 5 S. 2 | verwendbar, § 5 Abs. 5 S. 1 |
+| gültig | verwendbar, innerhalb der Laufzeit | verwendbar, ab dem ersten Tag |
+| gültig (erweitert durch …) | verwendbar, innerhalb der Laufzeit | verwendbar, ab dem ersten Tag |
+| abgelaufen | nicht verwendbar, § 5 Abs. 5 S. 2 | verwendbar, ab dem ersten Tag, § 5 Abs. 5 S. 1 |
 | zurückgezogen, zurückgezogen (nicht ersetzt) | nicht verwendbar | ein Mensch entscheidet |
 | ersetzt, zurückgezogen (ersetzt durch …) | nicht verwendbar | ein Mensch entscheidet |
 | ungültig | nicht verwendbar, § 5 Abs. 4 | nicht verwendbar, § 6 Abs. 2 S. 1 Nr. 2 |
@@ -79,7 +79,9 @@ Abs. 5 spricht vom Ablauf eines Zeitraums, deshalb nennt zerez ihn hier nicht.
   Prototypenbestätigungen; das Feld heißt „Art des Nachweisdokuments“. Bei ihnen entscheidet ein
   Mensch, oder sie sind nicht verwendbar, wenn das Register sie als ungültig führt.
 - **In Betrieb** heißt, dass die Anlage noch die Eigenschaften hat, die das Zertifikat beschreibt. Nach
-  einer wesentlichen Änderung kann es seine Gültigkeit verlieren (§ 5 Abs. 1).
+  einer wesentlichen Änderung kann es seine Gültigkeit verlieren (§ 5 Abs. 1). Vor dem ersten Tag des
+  Zertifikats entscheidet ein Mensch (`not_yet_valid`): Die Anlage muss mit einem anderen
+  angeschlossen worden sein.
 - **Erneute Inbetriebnahme** am selben Netzverknüpfungspunkt, oder an einem neuen, den der
   Netzbetreiber zugewiesen hat, zählt als in Betrieb, wenn die Eigenschaften noch dieselben sind (§
   5 Abs. 5 S. 3). Ein Umzug an einen anderen Punkt ist ein erster Netzanschluss.

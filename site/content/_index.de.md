@@ -102,6 +102,10 @@ q = "Wann braucht eine Anlage kein Anlagenzertifikat?"
 a = "Eine Anlage vom Typ B (ab 135 kW) braucht keines, wenn die vereinbarte Einspeisung höchstens 270 kW beträgt und die installierte Leistung hinter dem Netzverknüpfungspunkt höchstens 270 kW, oder ab Mittelspannung höchstens 500 kW mit einem Prüfprotokoll für den Entkupplungsschutz. Einheiten und Komponenten brauchen Zertifikate nach den Regeln für die Niederspannung. Anlagen vom Typ A, unter 135 kW, brauchen keines; ab Mittelspannung kann die EAAV trotzdem einen Entkupplungsschutz verlangen."
 
 [[extra.faq]]
+q = "Was braucht eine Anlage in der Mittelspannung außer dem Nachweis?"
+a = "Sind 135 bis 500 kW installiert und höchstens 270 kW Einspeisung vereinbart, verlangt § 3 EAAV von jeder Anlage hinter dem Punkt die Frequenzeinstellungen nach den Regeln für die Mittelspannung und eine abgeschaltete Inselnetzerkennung. Über 270 kW kommt ein übergeordneter Entkupplungsschutz dazu. Liegt die Einspeisung unter 54 % der installierten Leistung, muss auch ihre Überwachung den Regeln für die Mittelspannung folgen."
+
+[[extra.faq]]
 q = "Was ist die NELEV?"
 a = "Die Elektrotechnische-Eigenschaften-Nachweis-Verordnung regelt, wie der Betreiber einer Erzeugungsanlage oder eines Speichers nachweist, dass die technischen Anschlussregeln eingehalten sind. § 2 nennt die nötigen Dokumente. Zuletzt geändert wurde sie im Mai 2024."
 

@@ -213,6 +213,11 @@ impl Certificate {
             (Status::Valid | Status::Extended | Status::Expired, Kind::Certificate) => {}
         }
 
+        let not_begun = self.valid_from.is_some_and(|start| day < start);
+        if !first && not_begun {
+            // Something else must have covered the plant until then.
+            return answer(PersonDecides, Reason::NotYetValid, None);
+        }
         if self.status == Status::Expired && self.valid_until == ValidUntil::NoEnd {
             // § 5(5) speaks of a period that has ended; this certificate has none.
             return answer(if first { NotUsable } else { Usable }, Reason::MarkedExpired, None);
@@ -228,7 +233,7 @@ impl Certificate {
         if expired {
             return answer(NotUsable, Reason::Expired, Some("NELEV § 5(5) s. 2"));
         }
-        if self.valid_from.is_some_and(|start| day < start) {
+        if not_begun {
             return answer(NotUsable, Reason::NotYetValid, None);
         }
         if self.valid_from.is_none() || self.valid_until == ValidUntil::Unknown {
@@ -300,7 +305,8 @@ pub enum Reason {
     /// It has no last day, but the register marks it expired: usually there is a newer
     /// certificate for the same unit.
     MarkedExpired,
-    /// Its period has not begun.
+    /// Its period has not begun. For a plant in operation, look for the certificate it was connected
+    /// with.
     NotYetValid,
     /// The register marks it invalid.
     Invalid,

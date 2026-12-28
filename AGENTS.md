@@ -31,6 +31,7 @@ just python      # the Python package: format, lint, types, tests
 just lint        # fmt, clippy, rustdoc, warnings denied
 just ci          # everything CI runs, except fuzzing
 just fuzz 60     # fuzz for 60 s (nightly)
+just mutants     # does a test fail for every small change of the code?
 just live        # a few small questions to the real register; never in CI
 just speed       # a million numbers in under a second
 just site        # the site, with live reload

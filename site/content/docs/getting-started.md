@@ -1,6 +1,6 @@
 +++
 title = "Getting started"
-description = "Get a first answer: on the command line, in Python or in Rust."
+description = "Find out in five minutes which NELEV proof a plant in Germany needs: on the command line, in Python or in Rust."
 weight = 10
 updated = 2026-12-28
 [extra]
